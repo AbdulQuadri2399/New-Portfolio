@@ -24,7 +24,7 @@ export function withSavedTheme(Logic) {
     if (update) update.call(this, prevProps, prevState);
     if (prevState && prevState.dark !== this.state.dark) {
       try { window.localStorage.setItem(KEY, this.state.dark ? "dark" : "light"); } catch (e) {}
-      document.documentElement.style.background = this.state.dark ? "#121410" : "#f6efd6";
+      document.documentElement.style.background = this.state.dark ? "#121211" : "#f6efd6";
       if (this.canvas && this.drawThreads) requestAnimationFrame(() => this.drawThreads(true));
     }
   };
