@@ -72,10 +72,10 @@ a{color:inherit}
 @keyframes cdB{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card{transition:opacity .12s linear,transform .12s linear}
 .mark{transition:background-size 1.4s cubic-bezier(0.65,0,0.35,1)}
-.mcta{opacity:0;transform:translateY(6px);transition:opacity .25s cubic-bezier(0.22,1,0.36,1),transform .25s cubic-bezier(0.22,1,0.36,1)}
-.card:hover .mcta,.mcta:focus-visible{opacity:1;transform:none}
-.mcta:hover{opacity:.9 !important}
-@media (hover:none){.mcta{opacity:1;transform:none}}
+
+
+
+@media (hover:none){}
 .rseg .rl{color:var(--meta);transition:color .15s cubic-bezier(0.22,1,0.36,1)}
 .rseg:hover .rl,.rseg.is-on .rl{color:var(--fg)}
 .rseg.is-on .rl{font-weight:500}
@@ -207,6 +207,15 @@ a{color:inherit}
 
 /* Intro copy in Host Grotesk Light, softer than the body text. */
 .intro p{font-family:'Host Grotesk', system-ui, sans-serif;font-weight:300;letter-spacing:-.005em}
+
+/* Project CTA: an outline pill in the middle of the media. Hovering the media fills it and slides the
+   arrow in from the left, both on an ease-in curve. Phones (no hover) show the filled state. */
+.mcta{--ei:cubic-bezier(0.5,0,0.75,0);color:var(--fg);background:color-mix(in srgb,var(--bg) 30%,transparent);box-shadow:inset 0 0 0 1.5px var(--fg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .3s var(--ei),color .3s var(--ei)}
+.mcta .arr{width:0;margin-left:0;opacity:0;transform:translateX(-10px);transition:width .3s var(--ei),margin-left .3s var(--ei),opacity .3s var(--ei),transform .3s var(--ei)}
+.media:hover .mcta,.mcta:focus-visible{background:var(--fg);color:var(--bg)}
+.media:hover .mcta .arr,.mcta:focus-visible .arr{width:16px;margin-left:8px;opacity:1;transform:none}
+@media (hover:none){.mcta{background:var(--fg);color:var(--bg)}.mcta .arr{width:16px;margin-left:8px;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mcta,.mcta .arr{transition:none !important}}
 </style>
 </helmet>
 <div class="shell {{ themeClass }}" ref="{{ setShell }}" onMouseMove="{{ pmove }}" onMouseLeave="{{ pleave }}" style="height: 100vh; display: grid; grid-template-columns: {{ cols }}; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
@@ -304,8 +313,8 @@ a{color:inherit}
 </div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
-<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="fig" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
@@ -318,8 +327,8 @@ a{color:inherit}
 </div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
-<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="fig" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
@@ -332,8 +341,8 @@ a{color:inherit}
 </div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
-<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="fig" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
@@ -346,8 +355,8 @@ a{color:inherit}
 </div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
-<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="fig" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
