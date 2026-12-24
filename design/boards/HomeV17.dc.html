@@ -150,6 +150,18 @@ a{color:inherit}
 .right::-webkit-scrollbar,.left::-webkit-scrollbar{width:0}
 @media (max-width:820px){.sgrid{grid-template-columns:1fr !important}.shell{display:flex !important;flex-direction:column;height:auto !important;overflow:visible !important}.left{display:contents !important}.left>*{margin:0 20px 24px}.left>*:first-child{margin-top:12px}.left>.rule{margin:0 0 24px !important}.left>.sp{order:3;margin:48px 20px 140px}.right{order:2;height:auto !important;overflow:visible !important;padding:48px 20px 0 !important}.right h2{font-size:19px !important}.right p{font-size:16px !important;line-height:24px !important}.hook{font-size:26px !important}.left,.right{opacity:1 !important;pointer-events:auto !important}.ctog{display:none !important}.rbar{margin:0 0 -40px !important;padding:0 0 8px !important;background:none !important;gap:24px !important}.ruler{height:auto !important}.shell{--sw:124px}.seg{white-space:nowrap;font-size:12px !important}.rbar h2{font-size:18px !important;white-space:nowrap}.ruler{grid-template-columns:64px 128px 150px 132px !important;height:48px !important;overflow-x:auto;scrollbar-width:none;margin-right:-20px !important;padding-right:20px}.rseg .rl{font-size:13px !important;overflow:visible !important}.tr>.tap:not(.burger){display:none !important}.burger{display:grid !important}.menu{display:flex !important}.roll{display:none !important}.dvd{display:none !important}.rmore{display:inline-flex !important}.splink{display:inline-flex !important}.rhead{flex-wrap:wrap;row-gap:16px}.rhead>[role=group]{order:3;margin-left:auto}.shell{--sw:124px}.rhead .seg{height:36px !important;font-size:13px !important}.rhead>[role=group]>span{height:36px !important}.intro:not(.is-open) p:first-child{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.intro:not(.is-open) p:nth-child(2){display:none}.pill{position:fixed !important;bottom:16px !important}.media{cursor:auto}.cue,.mate{display:none !important}.tr{top:12px !important;right:12px !important}.tr .lbl,.tr .lg>span:nth-child(n+3){display:none !important}.hrow{flex-direction:column;align-items:flex-start !important;gap:16px !important}.fig{align-items:flex-start !important;text-align:left !important;min-width:0 !important}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}.tk,.rl,.card,[role=group] span,.ck,.eye,.ph-done::after{animation:none !important}.ph-done::after{transform:scaleX(1) !important}.phases,.cuedot,.mate>*{animation:none !important}.stk .chip{opacity:1 !important;animation:none !important}}
+
+.yico{position:relative;width:20px;height:22px;flex:none}
+.yico svg{position:absolute;left:0;top:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));transform-origin:3px 2px;transition:opacity .12s cubic-bezier(0.22,1,0.36,1),transform .35s cubic-bezier(0.34,1.56,0.64,1)}
+.yhd{left:-6px !important;top:-1px !important;opacity:0;transform:scale(.85);transform-origin:8px 2px !important}
+.ycur.hand .yar{opacity:0;transform:scale(.85)}
+.ycur.hand .yhd{opacity:1;transform:none}
+.ycur.press .yar,.ycur.press.hand .yhd{transform:scale(.8);transition-duration:.08s,.08s}
+.yrip{position:absolute;left:-7px;top:-8px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--you);opacity:0;pointer-events:none}
+.ycur.press .yrip{animation:yrip .45s cubic-bezier(0.22,1,0.36,1)}
+.ycur.hand .yrip{left:-8px;top:-8px}
+@keyframes yrip{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.yico svg{transition:opacity .12s linear !important}.ycur.press .yar,.ycur.press.hand .yhd{transform:none}.ycur.press .yrip{animation:none}}
 </style>
 </helmet>
 <div class="shell {{ themeClass }}" ref="{{ setShell }}" onMouseMove="{{ pmove }}" onMouseLeave="{{ pleave }}" style="height: 100vh; display: grid; grid-template-columns: {{ cols }}; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
@@ -227,7 +239,7 @@ a{color:inherit}
 </div><a href="#" class="row" style="text-decoration: none; min-height: 52px; padding: 8px; margin: 0 -8px; border-radius: 10px; display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ok); color: var(--bg); display: grid; place-items: center" aria-label="Completed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="nm" style="font-size: 15px; line-height: 20px; font-weight: 500; flex: 1">[Side project name]</span><span class="vo" style="font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap">View outcome<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a><a href="#" class="row" style="text-decoration: none; min-height: 52px; padding: 8px; margin: 0 -8px; border-radius: 10px; display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ok); color: var(--bg); display: grid; place-items: center" aria-label="Completed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="nm" style="font-size: 15px; line-height: 20px; font-weight: 500; flex: 1">[Side project name]</span><span class="vo" style="font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap">View outcome<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
 </div>
 </aside>
-<main class="right" ref="{{ setScroller }}" onScroll="{{ onScroll }}" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" style="opacity: {{ rightOpacity }}; height: 100vh; overflow-y: auto; box-sizing: border-box; padding: 96px 64px 160px; position: relative; z-index: 2">
+<main class="right" ref="{{ setScroller }}" onScroll="{{ onScroll }}" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" onMouseDown="{{ cdown }}" onMouseUp="{{ cup }}" style="opacity: {{ rightOpacity }}; height: 100vh; overflow-y: auto; box-sizing: border-box; padding: 96px 64px 160px; position: relative; z-index: 2">
 <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px">
 <div class="rbar" ref="{{ setWork }}" style="position: sticky; top: -96px; z-index: 4; margin: -96px -64px -56px; padding: 96px 64px 20px; background: linear-gradient(var(--bg) 78%, rgba(0,0,0,0)); display: flex; flex-direction: column; gap: 32px">
 <div class="rhead" style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
@@ -327,7 +339,7 @@ a{color:inherit}
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase; letter-spacing: .14em; text-transform: uppercase; font-size: 10px">Scroll for more</span>
 <span style="position: relative; width: 18px; height: 28px; border-radius: 999px; border: 1.5px solid var(--meta); box-sizing: border-box"><span class="cuedot" style="position: absolute; left: 50%; top: 5px; width: 2px; height: 5px; margin-left: -1px; border-radius: 2px; background: var(--fg)"></span></span>
 </div>
-<div class="tr" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" style="position: absolute; top: 24px; right: 32px; z-index: 6; display: flex; align-items: center; gap: 8px">
+<div class="tr" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" onMouseDown="{{ cdown }}" onMouseUp="{{ cup }}" style="position: absolute; top: 24px; right: 32px; z-index: 6; display: flex; align-items: center; gap: 8px">
 
 <button type="button" class="tap ghost themebtn" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); display: grid; place-items: center; cursor: pointer">
 <sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
@@ -353,14 +365,14 @@ a{color:inherit}
 </nav>
 </sc-if>
 </div>
-<nav class="pill" aria-label="Contact" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--pillBg); color: var(--pillFg); box-shadow: 0 8px 24px rgba(0,0,0,.12); z-index: 5">
+<nav class="pill" aria-label="Contact" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" onMouseDown="{{ cdown }}" onMouseUp="{{ cup }}" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--pillBg); color: var(--pillFg); box-shadow: 0 8px 24px rgba(0,0,0,.12); z-index: 5">
 <a class="pl" href="mailto:[YOUR EMAIL]" aria-label="Email" data-tip="Email" style="position: relative; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a><a class="pl" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn" style="position: relative; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: inherit"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a><a class="pl" href="https://x.com/" target="_blank" rel="noopener" aria-label="X" data-tip="X" style="position: relative; width: 44px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: inherit"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a>
 <span style="width: 1px; height: 20px; background: currentColor; opacity: .2; margin: 0 6px"></span>
 <span style="display: inline-flex; align-items: center; gap: 6px; padding: 0 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="opacity: .6">London</span><span>{{ clock }}</span></span>
 </nav>
 <sc-if value="{{ cur.on }}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: fixed; left: {{ cur.x }}px; top: {{ cur.y }}px; pointer-events: none; z-index: 10; display: flex; align-items: flex-start; gap: 4px">
-<svg width="20" height="20" viewBox="0 0 24 24" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,.25))"><path d="M3 2l7.5 19 2.6-7.9L21 10.6z" fill="var(--you)" stroke="var(--bg)" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+<div class="ycur {{ cur.cls }}" aria-hidden="true" style="position: fixed; left: {{ cur.x }}px; top: {{ cur.y }}px; pointer-events: none; z-index: 10; display: flex; align-items: flex-start; gap: 4px">
+<span class="yico"><span class="yrip"></span><svg class="yar" width="20" height="20" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.6z" fill="var(--you)" stroke="var(--bg)" stroke-width="1.5" stroke-linejoin="round"></path></svg><svg class="yhd" width="22" height="22" viewBox="0 0 24 24"><path d="M8 2a2 2 0 0 1 2 2v5.3a2 2 0 0 1 4 .2v.5a2 2 0 0 1 4 .5v.5a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L6 14V4a2 2 0 0 1 2-2z" fill="var(--you)" stroke="var(--bg)" stroke-width="1.5" stroke-linejoin="round"></path></svg></span>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 16px">
 <span style="background: var(--you); color: var(--youInk); font-size: 12px; line-height: 16px; font-weight: 500; padding: 4px 8px; border-radius: 4px 10px 10px 10px">You</span>
 </div>
@@ -528,8 +540,13 @@ class Component extends DCLogic {
         r0: (el) => { this.cards[0] = el; }, r1: (el) => { this.cards[1] = el; },
         r2: (el) => { this.cards[2] = el; }, r3: (el) => { this.cards[3] = el; },
         onScroll: () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.measure(); }); },
-        mv: (e) => { this.setState({ cur: { on: true, x: e.clientX, y: e.clientY } }); },
-        out: () => { this.setState({ cur: { on: false, x: 0, y: 0 } }); },
+        mv: (e) => {
+          const t = e.target && e.target.closest ? e.target.closest('a[href], button:not([disabled]), [role=button], [role=menuitem], [role=tab], label, summary') : null;
+          this.setState({ cur: { on: true, x: e.clientX, y: e.clientY, hand: !!t, press: this.state.cur.press } });
+        },
+        out: () => { this.setState({ cur: { on: false, x: 0, y: 0, hand: false, press: false } }); },
+        cdown: () => { this.setState({ cur: Object.assign({}, this.state.cur, { press: true }) }); },
+        cup: () => { this.setState({ cur: Object.assign({}, this.state.cur, { press: false }) }); },
         pmove: (e) => {
           this.pt = { x: e.clientX, y: e.clientY };
           if (this.reduce) return;
@@ -614,7 +631,7 @@ class Component extends DCLogic {
       fx0: s.fx[0], fx1: s.fx[1], fx2: s.fx[2], fx3: s.fx[3],
       mc0: mc(0), mc1: mc(1), mc2: mc(2), mc3: mc(3), ms0: ms(0), ms1: ms(1), ms2: ms(2), ms3: ms(3),
       mate0: mate(0), mate1: mate(1), mate2: mate(2), mate3: mate(3),
-      cur: s.cur
+      cur: Object.assign({}, s.cur, { cls: (s.cur.hand ? 'hand' : '') + (s.cur.press ? ' press' : '') })
     };
     const Q = this.Q[s.qi];
     o.q = { h: Q.h, setup: Q.setup, hasSetup: !!Q.setup, o0: Q.o[0], o1: Q.o[1], o2: Q.o[2] || '', hasO2: Q.o.length > 2, body: Q.body, cite: Q.cite };
