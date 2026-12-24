@@ -88,7 +88,7 @@ a{color:inherit}
 @media (hover:hover) and (pointer:fine){.right,.right *,.tr,.tr *,.pill,.pill *{cursor:none !important}}
 .cue{transition:opacity .4s cubic-bezier(0.22,1,0.36,1)}
 .cuedot{animation:cue 2.4s cubic-bezier(0.16,1,0.3,1) infinite}
-@keyframes cue{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(9px);opacity:0}100%{transform:translateY(9px);opacity:0}}
+@keyframes cue{0%,12%{transform:translateY(0);opacity:1}62%{transform:translateY(7px);opacity:.15}63%{transform:translateY(0);opacity:0}80%,100%{transform:translateY(0);opacity:1}}
 .tap{transition:background-color .15s cubic-bezier(0.22,1,0.36,1),transform .15s cubic-bezier(0.22,1,0.36,1),border-color .15s cubic-bezier(0.22,1,0.36,1)}
 .tap:active,.row:active{transform:scale(.98)}
 .ghost:hover{border-color:var(--meta) !important}
@@ -337,7 +337,7 @@ a{color:inherit}
 </main>
 <div class="cue" aria-hidden="true" style="position: absolute; left: {{ cueX }}; bottom: 96px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; opacity: {{ cueOn }}">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase; letter-spacing: .14em; text-transform: uppercase; font-size: 10px">Scroll for more</span>
-<span style="position: relative; width: 18px; height: 28px; border-radius: 999px; border: 1.5px solid var(--meta); box-sizing: border-box"><span class="cuedot" style="position: absolute; left: 50%; top: 5px; width: 2px; height: 5px; margin-left: -1px; border-radius: 2px; background: var(--fg)"></span></span>
+<span class="mouse" style="position: relative; width: 22px; height: 34px; border-radius: 11px 11px 12px 12px; border: 1.5px solid var(--meta); box-sizing: border-box"><span style="position: absolute; left: 50%; top: 0; width: 1.5px; height: 6px; margin-left: -.75px; background: var(--meta)"></span><span class="cuedot" style="position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 3px; background: var(--fg)"></span></span>
 </div>
 <div class="tr" onMouseMove="{{ mv }}" onMouseLeave="{{ out }}" onMouseDown="{{ cdown }}" onMouseUp="{{ cup }}" style="position: absolute; top: 24px; right: 32px; z-index: 6; display: flex; align-items: center; gap: 8px">
 
