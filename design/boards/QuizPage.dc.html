@@ -51,6 +51,15 @@ a{color:inherit}
 @media (max-width:820px){.topbar{padding:12px 16px !important}.crumb{display:none !important}.pill{bottom:16px !important}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 @media print{.pill,.topbar .tr,canvas{display:none !important}.shell{height:auto !important;overflow:visible !important;background:#fff !important}.page{position:static !important;overflow:visible !important}}
+
+/* Load-in: header first, then each section rises into place (ease-out, short stagger). */
+@keyframes lin{from{opacity:0;transform:translateY(14px)}}
+@keyframes linF{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+header{animation:linF .7s cubic-bezier(0.22,1,0.36,1) .05s backwards}
+main>*{animation:lin .9s cubic-bezier(0.22,1,0.36,1) backwards}
+main>:nth-child(1){animation-delay:.15s}main>:nth-child(2){animation-delay:.27s}main>:nth-child(3){animation-delay:.39s}main>:nth-child(4){animation-delay:.51s}main>:nth-child(5){animation-delay:.63s}main>:nth-child(n+6){animation-delay:.75s}
+}
 </style>
 </helmet>
 <div class="shell {{ themeClass }}" style="height: 100vh; position: relative; overflow: hidden; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif">

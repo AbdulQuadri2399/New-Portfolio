@@ -28,7 +28,8 @@ a{color:inherit}
 @keyframes tkA{0%{transform:scaleY(1)}40%{transform:scaleY(1.9)}100%{transform:scaleY(1)}}
 @keyframes tkB{0%{transform:scaleY(1)}40%{transform:scaleY(1.9)}100%{transform:scaleY(1)}}
 .tk{transform-origin:50% 100%}
-.rail{animation:railIn .45s cubic-bezier(0.22,1,0.36,1) .55s both}
+.rail{transition:opacity .5s cubic-bezier(0.22,1,0.36,1)}
+.rail{animation:railIn .45s cubic-bezier(0.22,1,0.36,1) .55s backwards}
 @keyframes railIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .rsp{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;border-radius:10px;font-size:13px;cursor:pointer;transition:background-color .15s cubic-bezier(0.22,1,0.36,1)}
 .rsp:hover,.rsp:focus-visible{background:var(--card)}
@@ -162,6 +163,24 @@ a{color:inherit}
 .ycur.hand .yrip{left:-8px;top:-8px}
 @keyframes yrip{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.yico svg{transition:opacity .12s linear !important}.ycur.press .yar,.ycur.press.hand .yhd{transform:none}.ycur.press .yrip{animation:none}}
+
+/* Load-in: sections rise into place one after another (ease-out, short stagger). */
+@keyframes lin{from{opacity:0;transform:translateY(14px)}}
+@keyframes linX{from{opacity:0;transform:translate(-50%,14px)}}
+@keyframes linF{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+.left>*{animation:lin .9s cubic-bezier(0.22,1,0.36,1) backwards}
+.left>.rule{animation-name:linF}
+.left>:nth-child(1){animation-delay:.05s}.left>:nth-child(2){animation-delay:.14s}.left>:nth-child(3){animation-delay:.23s}.left>:nth-child(4){animation-delay:.32s}.left>:nth-child(5){animation-delay:.41s}.left>:nth-child(6){animation-delay:.5s}.left>:nth-child(7){animation-delay:.59s}.left>:nth-child(n+8){animation-delay:.68s}
+.rbar>*{animation:lin .9s cubic-bezier(0.22,1,0.36,1) backwards}
+.rbar>:nth-child(1){animation-delay:.3s}.rbar>:nth-child(2){animation-delay:.4s}.rbar>:nth-child(n+3){animation-delay:.5s}
+.right .card{animation:lin 1s cubic-bezier(0.22,1,0.36,1) backwards}
+.right .card:nth-of-type(1){animation-delay:.55s}.right .card:nth-of-type(2){animation-delay:.7s}.right .card:nth-of-type(n+3){animation-delay:.85s}
+.tr{animation:lin .8s cubic-bezier(0.22,1,0.36,1) .65s backwards}
+.ctog,.dvd{animation:linF .8s cubic-bezier(0.22,1,0.36,1) .4s backwards}
+.pill{animation:linX .9s cubic-bezier(0.22,1,0.36,1) .8s backwards}
+.cue{animation:linX .9s cubic-bezier(0.22,1,0.36,1) 1.05s backwards}
+}
 </style>
 </helmet>
 <div class="shell {{ themeClass }}" ref="{{ setShell }}" onMouseMove="{{ pmove }}" onMouseLeave="{{ pleave }}" style="height: 100vh; display: grid; grid-template-columns: {{ cols }}; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
@@ -171,7 +190,7 @@ a{color:inherit}
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ tglRot }}deg); transition: transform .4s cubic-bezier(0.22,1,0.36,1)"><path d="M15 6l-6 6 6 6"></path></svg>
 </button>
 <sc-if value="{{ col }}" hint-placeholder-val="{{ false }}">
-<nav class="rail" aria-label="Intro, collapsed" onMouseEnter="{{ railIn }}" onMouseLeave="{{ railOut }}" style="position: absolute; left: 0; top: 0; bottom: 0; width: 264px; z-index: 6; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px 64px 24px 40px">
+<nav class="rail" aria-label="Intro, collapsed" onMouseEnter="{{ railIn }}" onMouseLeave="{{ railOut }}" onFocus="{{ railIn }}" onBlur="{{ railOut }}" style="opacity: {{ railOpacity }}; position: absolute; left: 0; top: 0; bottom: 0; width: 264px; z-index: 6; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px 64px 24px 40px">
 <a href="#top" aria-label="Abdulquadri Odeshina, home" style="height: 36px; display: flex; align-items: center; gap: 10px; text-decoration: none">
 <span style="width: 32px; height: 32px; border-radius: 10px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500">a</span><span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500">Abdulquadri</span></a>
 <span style="height: 8px"></span>
@@ -599,8 +618,8 @@ class Component extends DCLogic {
         },
         menuQuiz: () => { this.setState({ menu: false, col: false, quiz: true, leftHover: true }); if (window.matchMedia && matchMedia('(max-width: 820px)').matches) window.scrollTo({ top: 0, behavior: this.reduce ? 'auto' : 'smooth' }); },
         setDiv: (el) => { this.div = el; },
-        railIn: (e) => { if (!this.railHover) { this.railHover = true; this.wobble(-1, e); } },
-        railOut: (e) => { if (this.railHover) { this.railHover = false; this.wobble(1, e); } },
+        railIn: (e) => { if (!this.state.railHover) this.wobble(-1, e); this.setState({ railHover: true }); },
+        railOut: (e) => { if (this.state.railHover) this.wobble(1, e); this.setState({ railHover: false }); },
         toggleCol: () => this.setState({ col: !this.state.col, leftHover: false }),
         goStack: () => this.glide(this.stack, 24)
       };
@@ -671,7 +690,7 @@ class Component extends DCLogic {
     o.thumbX = s.mode === 'type' ? 0 : 1;
     o.col = s.col; o.colOpen = !s.col; o.colLabel = s.col ? 'Show the intro' : 'Hide the intro';
     o.cols = s.col ? '264px minmax(0, 1fr)' : '30% minmax(0, 1fr)';
-    o.tglX = s.col ? '250px' : 'calc(30% - 14px)'; o.divX = s.col ? '264px' : '30%'; o.cueX = s.col ? 'calc(50% + 132px)' : '65%'; o.tglRot = s.col ? 180 : 0;
+    o.tglX = s.col ? '250px' : 'calc(30% - 14px)'; o.divX = s.col ? '264px' : '30%'; o.railOpacity = s.railHover ? 1 : 0.42; o.cueX = s.col ? 'calc(50% + 132px)' : '65%'; o.tglRot = s.col ? 180 : 0;
     o.leftOpacity = s.col ? 0 : (s.leftHover ? 1 : 0.42); o.leftPE = s.col ? 'none' : 'auto';
     o.rightOpacity = s.leftHover && !s.col ? 0.45 : 1;
     o.shownN = String(shown).padStart(2, '0');
