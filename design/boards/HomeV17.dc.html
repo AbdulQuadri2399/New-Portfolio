@@ -181,6 +181,11 @@ a{color:inherit}
 .pill{animation:linX .9s cubic-bezier(0.22,1,0.36,1) .8s backwards}
 .cue{animation:linX .9s cubic-bezier(0.22,1,0.36,1) 1.05s backwards}
 }
+
+/* Desktop: images take their height from the screen, so the next project's heading and text peek in below. */
+@media (min-width:821px){.right .media{aspect-ratio:auto !important;height:clamp(200px,calc(100vh - 660px),560px)}}
+/* With the next project peeking in, the scroll cue moves to the empty right side of the projects column. */
+@media (min-width:821px){.cue{left:calc(100% - 124px) !important}}
 </style>
 </helmet>
 <div class="shell {{ themeClass }}" ref="{{ setShell }}" onMouseMove="{{ pmove }}" onMouseLeave="{{ pleave }}" style="height: 100vh; display: grid; grid-template-columns: {{ cols }}; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif; position: relative; overflow: hidden">
@@ -514,7 +519,8 @@ class Component extends DCLogic {
       const m = mr.top < box.top + box.height * 0.82 && mr.bottom > box.top + box.height * 0.14;
       if (this.reduce) return { o: 1, s: 1, m: true };
       const past = Math.min(Math.max((box.top + 80 - r.top) / (r.height * 0.9), 0), 1);
-      return { o: +(1 - 0.65 * past).toFixed(3), s: +(1 - 0.02 * past).toFixed(3), m };
+      const ahead = Math.min(Math.max((r.top - (box.top + box.height * 0.62)) / (box.height * 0.24), 0), 1);
+      return { o: +(1 - 0.65 * past - 0.55 * ahead).toFixed(3), s: +(1 - 0.02 * past).toFixed(3), m };
     });
     const next = { fx, active: best, top: sc.scrollTop };
     if (!this.state.stackIn && this.stack) {
