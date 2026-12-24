@@ -70,7 +70,7 @@ a{color:inherit}
 @keyframes stB{0%{transform:scaleX(1)}45%{transform:scaleX(1.22)}100%{transform:scaleX(1)}}
 @keyframes cdA{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes cdB{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.card{transition:opacity .12s linear,transform .12s linear}
+.card{transition:opacity .25s linear,transform .12s linear}
 .mark{transition:background-size 1.4s cubic-bezier(0.65,0,0.35,1)}
 
 
@@ -560,7 +560,9 @@ class Component extends DCLogic {
       const m = mr.top < box.top + box.height * 0.82 && mr.bottom > box.top + box.height * 0.14;
       if (this.reduce) return { o: 1, s: 1, m: true };
       const past = Math.min(Math.max((box.top + 80 - r.top) / (r.height * 0.9), 0), 1);
-      return { o: +(1 - 0.65 * past).toFixed(3), s: +(1 - 0.02 * past).toFixed(3), m };
+      // Upcoming projects stay faded until their top rises past 70% of the screen; full by 35%.
+      const ahead = Math.min(Math.max((r.top - (box.top + box.height * 0.35)) / (box.height * 0.35), 0), 1);
+      return { o: +(1 - 0.7 * Math.max(past, ahead)).toFixed(3), s: +(1 - 0.02 * past).toFixed(3), m };
     });
     const next = { fx, active: best, top: sc.scrollTop };
     if (!this.state.stackIn && this.stack) {
@@ -758,9 +760,9 @@ class Component extends DCLogic {
     o.thumbX = s.mode === 'type' ? 0 : 1;
     o.col = s.col; o.colOpen = !s.col; o.colLabel = s.col ? 'Show the intro' : 'Hide the intro';
     o.cols = s.col ? '288px minmax(0, 1fr)' : '30% minmax(0, 1fr)';
-    o.tglX = s.col ? '274px' : 'calc(30% - 14px)'; o.divX = s.col ? '288px' : '30%'; o.railOpacity = s.railHover ? 1 : 0.42; o.cueX = s.col ? 'calc(50% + 144px)' : '65%'; o.tglRot = s.col ? 180 : 0;
-    o.leftOpacity = s.col ? 0 : (s.leftHover ? 1 : 0.42); o.leftPE = s.col ? 'none' : 'auto';
-    o.rightOpacity = s.leftHover && !s.col ? 0.45 : 1;
+    o.tglX = s.col ? '274px' : 'calc(30% - 14px)'; o.divX = s.col ? '288px' : '30%'; o.railOpacity = s.railHover ? 1 : 0.32; o.cueX = s.col ? 'calc(50% + 144px)' : '65%'; o.tglRot = s.col ? 180 : 0;
+    o.leftOpacity = s.col ? 0 : (s.leftHover ? 1 : 0.32); o.leftPE = s.col ? 'none' : 'auto';
+    o.rightOpacity = s.leftHover && !s.col ? 0.35 : 1;
     o.shownN = String(shown).padStart(2, '0');
     o.isType = s.mode === 'type'; o.isInd = s.mode === 'industry';
     const onS = { bg: 'var(--fg)', fg: 'var(--bg)' }, offS = { bg: 'transparent', fg: 'var(--meta)' };
