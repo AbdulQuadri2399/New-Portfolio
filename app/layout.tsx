@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Host_Grotesk, Schibsted_Grotesk, JetBrains_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const host = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-host", display: "swap" });
+const host = Host_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-host", display: "swap" });
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-schibsted", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-instrument", display: "swap" });
