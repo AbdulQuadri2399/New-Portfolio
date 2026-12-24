@@ -149,7 +149,7 @@ a{color:inherit}
 .stk.in .chip{animation:drop .95s both;animation-delay:var(--d)}
 @keyframes drop{0%{opacity:1;transform:translateY(-300px) rotate(0deg);animation-timing-function:cubic-bezier(.5,0,1,.6)}68%{transform:translateY(0) rotate(var(--r));animation-timing-function:cubic-bezier(0,.5,.5,1)}82%{transform:translateY(-10px) rotate(calc(var(--r) * .85))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
 .right::-webkit-scrollbar,.left::-webkit-scrollbar{width:0}
-@media (max-width:820px){.sgrid{grid-template-columns:1fr !important}.shell{display:flex !important;flex-direction:column;height:auto !important;overflow:visible !important}.left{display:contents !important}.left>*{margin:0 20px 24px}.left>*:first-child{margin-top:12px}.left>.rule{margin:0 0 24px !important}.left>.sp{order:3;margin:48px 20px 140px}.right{order:2;height:auto !important;overflow:visible !important;padding:48px 20px 0 !important}.right h2{font-size:19px !important}.right p{font-size:16px !important;line-height:24px !important}.hook{font-size:26px !important}.left,.right{opacity:1 !important;pointer-events:auto !important}.ctog{display:none !important}.rbar{margin:0 0 -40px !important;padding:0 0 8px !important;background:none !important;gap:24px !important}.ruler{height:auto !important}.shell{--sw:124px}.seg{white-space:nowrap;font-size:12px !important}.rbar h2{font-size:18px !important;white-space:nowrap}.ruler{grid-template-columns:repeat(4,132px) !important;height:auto !important;overflow-x:auto;scrollbar-width:none;margin-right:-20px !important;padding-right:20px}.rseg .rl{font-size:13px !important;overflow:visible !important}.tr>.tap:not(.burger){display:none !important}.burger{display:grid !important}.menu{display:flex !important}.roll{display:none !important}.dvd{display:none !important}.splink{display:inline-flex !important}.rhead{flex-wrap:wrap;row-gap:16px}.rhead>[role=group]{order:3;margin-left:auto}.shell{--sw:124px}.rhead .seg{height:36px !important;font-size:13px !important}.rhead>[role=group]>span{height:36px !important}.pill{position:fixed !important;bottom:16px !important}.media{cursor:auto}.cue,.mate{display:none !important}.tr{top:12px !important;right:12px !important}.tr .lbl,.tr .lg>span:nth-child(n+3){display:none !important}.hrow{flex-direction:column;align-items:flex-start !important;gap:16px !important}.fig{align-items:flex-start !important;text-align:left !important;min-width:0 !important}}
+@media (max-width:820px){.sgrid{grid-template-columns:1fr !important}.shell{display:flex !important;flex-direction:column;height:auto !important;overflow:visible !important}.left{display:contents !important}.left>*{margin:0 20px 24px}.left>*:first-child{margin-top:12px}.left>.rule{margin:0 0 24px !important}.left>.sp{order:3;margin:48px 20px 140px}.right{order:2;height:auto !important;overflow:visible !important;padding:48px 20px 0 !important}.right h2{font-size:19px !important}.right p{font-size:16px !important;line-height:24px !important}.hook{font-size:26px !important}.left,.right{opacity:1 !important;pointer-events:auto !important}.ctog{display:none !important}.rbar{margin:0 0 -72px !important;padding:0 0 8px !important;background:none !important;gap:24px !important}.ruler{height:auto !important}.shell{--sw:124px}.seg{white-space:nowrap;font-size:12px !important}.rbar h2{font-size:18px !important;white-space:nowrap}.ruler{grid-template-columns:repeat(4,132px) !important;height:auto !important;overflow-x:auto;scrollbar-width:none;margin-right:-20px !important;padding-right:20px}.rseg .rl{font-size:13px !important;overflow:visible !important}.tr>.tap:not(.burger){display:none !important}.burger{display:grid !important}.menu{display:flex !important}.roll{display:none !important}.dvd{display:none !important}.splink{display:inline-flex !important}.rhead{flex-wrap:wrap;row-gap:16px}.rhead>[role=group]{order:3;margin-left:auto}.shell{--sw:124px}.rhead .seg{height:36px !important;font-size:13px !important}.rhead>[role=group]>span{height:36px !important}.pill{position:fixed !important;bottom:16px !important}.media{cursor:auto}.cue,.mate{display:none !important}.tr{top:12px !important;right:12px !important}.tr .lbl,.tr .lg>span:nth-child(n+3){display:none !important}.hrow{flex-direction:column;align-items:flex-start !important;gap:16px !important}.fig{align-items:flex-start !important;text-align:left !important;min-width:0 !important}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}.tk,.rl,.card,[role=group] span,.ck,.eye,.ph-done::after{animation:none !important}.ph-done::after{transform:scaleX(1) !important}.phases,.cuedot,.mate>*{animation:none !important}.stk .chip{opacity:1 !important;animation:none !important}}
 
 .yico{position:relative;width:20px;height:22px;flex:none}
@@ -299,60 +299,56 @@ a{color:inherit}
 <article class="card" ref="{{ r0 }}" style="display: {{ cd0 }}; animation: {{ anC }} .65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: {{ cdl0 }}ms; opacity: {{ fx0.o }}; transform: scale({{ fx0.s }}); transform-origin: 50% 0; flex-direction: column; gap: 20px">
 <div class="hrow" style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase">2025</div>
 <h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -.03em">[Brand] loyalty programme</h2>
 <p style="margin: 0; font-size: 19px; line-height: 28px; color: var(--muted); max-width: 36rem">Redesigned the marketing-consent and push opt-in journeys for <span class="mark" style="color: {{ mc0 }}; font-weight: 500; padding: 0 3px; border-radius: 3px; background-image: linear-gradient(var(--acc), var(--acc)); background-repeat: no-repeat; background-position: 0 88%; background-size: {{ ms0 }} 62%">5M+ loyalty members</span> in three countries, raising opt-in by [X%]</p>
 </div>
-<div class="fig" style="flex: none; display: flex; align-items: flex-end">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-</div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
+<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
 </article>
 <article class="card" ref="{{ r1 }}" style="display: {{ cd1 }}; animation: {{ anC }} .65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: {{ cdl1 }}ms; opacity: {{ fx1.o }}; transform: scale({{ fx1.s }}); transform-origin: 50% 0; flex-direction: column; gap: 20px">
 <div class="hrow" style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase">2025</div>
 <h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -.03em">Anti-fraud refund chatbot</h2>
 <p style="margin: 0; font-size: 19px; line-height: 28px; color: var(--muted); max-width: 36rem">Reworked the chatbot’s conversation design for a top UK food delivery provider to cut <span class="mark" style="color: {{ mc1 }}; font-weight: 500; padding: 0 3px; border-radius: 3px; background-image: linear-gradient(var(--acc), var(--acc)); background-repeat: no-repeat; background-position: 0 88%; background-size: {{ ms1 }} 62%">~£50M in fraudulent reclaims</span></p>
 </div>
-<div class="fig" style="flex: none; display: flex; align-items: flex-end">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-</div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
+<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
 </article>
 <article class="card" ref="{{ r2 }}" style="display: {{ cd2 }}; animation: {{ anC }} .65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: {{ cdl2 }}ms; opacity: {{ fx2.o }}; transform: scale({{ fx2.s }}); transform-origin: 50% 0; flex-direction: column; gap: 20px">
 <div class="hrow" style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase">2025</div>
 <h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -.03em">PatchPlants</h2>
 <p style="margin: 0; font-size: 19px; line-height: 28px; color: var(--muted); max-width: 36rem">Designed for customer delight and retention at a UK plant delivery service, lifting <span class="mark" style="color: {{ mc2 }}; font-weight: 500; padding: 0 3px; border-radius: 3px; background-image: linear-gradient(var(--acc), var(--acc)); background-repeat: no-repeat; background-position: 0 88%; background-size: {{ ms2 }} 62%">[METRIC] by [X%]</span></p>
 </div>
-<div class="fig" style="flex: none; display: flex; align-items: flex-end">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-</div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
+<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
 </article>
 <article class="card" ref="{{ r3 }}" style="display: {{ cd3 }}; animation: {{ anC }} .65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: {{ cdl3 }}ms; opacity: {{ fx3.o }}; transform: scale({{ fx3.s }}); transform-origin: 50% 0; flex-direction: column; gap: 20px">
 <div class="hrow" style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: var(--meta); letter-spacing: .12em; text-transform: uppercase">2022</div>
 <h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -.03em">Manage</h2>
 <p style="margin: 0; font-size: 19px; line-height: 28px; color: var(--muted); max-width: 36rem">Built nudges that reduce overspending and impulse spending among young earners, cutting <span class="mark" style="color: {{ mc3 }}; font-weight: 500; padding: 0 3px; border-radius: 3px; background-image: linear-gradient(var(--acc), var(--acc)); background-repeat: no-repeat; background-position: 0 88%; background-size: {{ ms3 }} 62%">[METRIC] by [X%]</span></p>
 </div>
-<div class="fig" style="flex: none; display: flex; align-items: flex-end">
-<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-</div>
 </div>
 <div class="media" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--card); overflow: hidden">
+<div class="fig" style="position: absolute; top: 16px; right: 16px; z-index: 2; display: flex">
+<a class="mcta" href="#" style="height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap">Breeze through it · [2 min]<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
 <div data-picture-slot aria-label="Project media" style="position: absolute; inset: 0"></div>
 </div>
 </article>
