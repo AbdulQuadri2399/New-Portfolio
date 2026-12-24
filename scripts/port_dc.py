@@ -43,7 +43,10 @@ LINKS_ALL = [
 BUILD_CSS = {
     # Keep the intro's text at its open width while the column slides, so it
     # never reflows mid-animation; it fades out and is clipped instead.
-    "HomeV17": "@media (min-width:821px){.left>*:not(.rule){width:calc(30vw - 104px);flex:none;box-sizing:border-box}}",
+    "HomeV17": "@media (min-width:821px){.left>*:not(.rule){width:calc(30vw - 104px);flex:none;box-sizing:border-box}}"
+    # The hide button rides on the divider: same slide as the columns. (.tap's own
+    # transition rule otherwise wins and the button jumps ahead of the line.)
+    ".shell .ctog{transition:left .65s cubic-bezier(0.65,0,0.35,1) .12s,background-color .15s,border-color .15s,transform .15s}",
 }
 
 LINKS = {

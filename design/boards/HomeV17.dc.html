@@ -159,11 +159,11 @@ a{color:inherit}
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ tglRot }}deg); transition: transform .4s cubic-bezier(0.22,1,0.36,1)"><path d="M15 6l-6 6 6 6"></path></svg>
 </button>
 <sc-if value="{{ col }}" hint-placeholder-val="{{ false }}">
-<nav class="rail" aria-label="Intro, collapsed" style="position: absolute; left: 0; top: 0; bottom: 0; width: 200px; z-index: 6; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px 20px">
+<nav class="rail" aria-label="Intro, collapsed" onMouseEnter="{{ railIn }}" onMouseLeave="{{ railOut }}" style="position: absolute; left: 0; top: 0; bottom: 0; width: 264px; z-index: 6; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px 64px 24px 40px">
 <a href="#top" aria-label="Abdulquadri Odeshina, home" style="height: 36px; display: flex; align-items: center; gap: 10px; text-decoration: none">
 <span style="width: 32px; height: 32px; border-radius: 10px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500">a</span><span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500">Abdulquadri</span></a>
 <span style="height: 8px"></span>
-<hr style="margin: 4px -20px; border: 0; border-top: 1px solid var(--line)">
+<hr style="margin: 4px -64px 4px -40px; border: 0; border-top: 1px solid var(--line)">
 <span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 500">Side projects</span>
 <button type="button" class="rsp" aria-label="Open [Side project name]" onClick="{{ railSp0 }}"><span style="position: relative; width: 32px; height: 32px; flex: none; display: grid; place-items: center" role="img" aria-label="60% done"><svg width="32" height="32" viewBox="0 0 32 32" style="position: absolute; inset: 0"><circle cx="16" cy="16" r="13" fill="none" stroke="var(--line)" stroke-width="3"></circle><circle cx="16" cy="16" r="13" fill="none" stroke="var(--fg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="49.0 81.7" transform="rotate(-90 16 16)"></circle></svg><span style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-variant-numeric: tabular-nums">60</span></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Side project name]</span></button><button type="button" class="rsp" aria-label="Open [Side project name]" onClick="{{ railSp1 }}"><span style="position: relative; width: 32px; height: 32px; flex: none; display: grid; place-items: center" role="img" aria-label="25% done"><svg width="32" height="32" viewBox="0 0 32 32" style="position: absolute; inset: 0"><circle cx="16" cy="16" r="13" fill="none" stroke="var(--line)" stroke-width="3"></circle><circle cx="16" cy="16" r="13" fill="none" stroke="var(--fg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="20.4 81.7" transform="rotate(-90 16 16)"></circle></svg><span style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-variant-numeric: tabular-nums">25</span></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Side project name]</span></button><button type="button" class="rsp" aria-label="Open [Side project name]" onClick="{{ railSp2 }}"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ok); color: var(--bg); display: grid; place-items: center" aria-label="Completed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Side project name]</span></button><button type="button" class="rsp" aria-label="Open [Side project name]" onClick="{{ railSp3 }}"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ok); color: var(--bg); display: grid; place-items: center" aria-label="Completed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Side project name]</span></button>
 </nav>
@@ -506,7 +506,7 @@ class Component extends DCLogic {
   }
 
   wobble(dir, e) {
-    const el = this.div; if (!el || this.reduce || this.state.col) return;
+    const el = this.div; if (!el || this.reduce) return;
     const H = window.innerHeight || 900, y = Math.max(80, Math.min(920, ((e && e.clientY) || (this.pt && this.pt.y) || H / 2) / H * 1000));
     const A = 16 * dir, span = 260, t0 = performance.now();
     cancelAnimationFrame(this.wraf);
@@ -582,6 +582,8 @@ class Component extends DCLogic {
         },
         menuQuiz: () => { this.setState({ menu: false, col: false, quiz: true, leftHover: true }); if (window.matchMedia && matchMedia('(max-width: 820px)').matches) window.scrollTo({ top: 0, behavior: this.reduce ? 'auto' : 'smooth' }); },
         setDiv: (el) => { this.div = el; },
+        railIn: (e) => { if (!this.railHover) { this.railHover = true; this.wobble(-1, e); } },
+        railOut: (e) => { if (this.railHover) { this.railHover = false; this.wobble(1, e); } },
         toggleCol: () => this.setState({ col: !this.state.col, leftHover: false }),
         goStack: () => this.glide(this.stack, 24)
       };
@@ -651,8 +653,8 @@ class Component extends DCLogic {
     o.menuOpen = s.menu; o.themeIcon = s.dark ? '☀' : '☾';
     o.thumbX = s.mode === 'type' ? 0 : 1;
     o.col = s.col; o.colOpen = !s.col; o.colLabel = s.col ? 'Show the intro' : 'Hide the intro';
-    o.cols = s.col ? '200px minmax(0, 1fr)' : 'minmax(0, 30fr) minmax(0, 70fr)';
-    o.tglX = s.col ? '186px' : 'calc(30% - 14px)'; o.divX = s.col ? '200px' : '30%'; o.cueX = s.col ? 'calc(50% + 100px)' : '65%'; o.tglRot = s.col ? 180 : 0;
+    o.cols = s.col ? '264px minmax(0, 1fr)' : '30% minmax(0, 1fr)';
+    o.tglX = s.col ? '250px' : 'calc(30% - 14px)'; o.divX = s.col ? '264px' : '30%'; o.cueX = s.col ? 'calc(50% + 132px)' : '65%'; o.tglRot = s.col ? 180 : 0;
     o.leftOpacity = s.col ? 0 : (s.leftHover ? 1 : 0.42); o.leftPE = s.col ? 'none' : 'auto';
     o.rightOpacity = s.leftHover && !s.col ? 0.45 : 1;
     o.shownN = String(shown).padStart(2, '0');
