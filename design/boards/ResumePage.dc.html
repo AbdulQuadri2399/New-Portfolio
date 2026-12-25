@@ -13,8 +13,8 @@
 <style>
 body{margin:0}
 a{color:inherit}
-.shell{--bg:#f6efd6;--bg2:#f2edd4;--bg3:#dfe6c9;--fg:#141711;--muted:#525a4a;--meta:#7c8371;--line:rgba(20,23,17,.11);--card:#ece5cb;--raise:#fbf7e7;--glass:rgba(251,247,231,.6);--acc:#d5e4f1;--accInk:#141711;--you:#3d6f9e;--youInk:#ffffff;--mate:#b0573a;--pillBg:#181c15;--pillFg:#f6efd6;--ok:#2f7a45;--fx:rgba(60,82,50,.10)}
-.shell.is-dark{--bg:#121211;--bg2:#131312;--bg3:#191917;--fg:#ecece6;--muted:#b4b4ac;--meta:#8a8a82;--line:rgba(236,236,230,.11);--card:#1b1b19;--raise:#21211f;--glass:rgba(33,33,31,.55);--acc:#24384a;--accInk:#ecece6;--you:#8fb7dc;--youInk:#121211;--mate:#e89a7a;--pillBg:#ecece6;--pillFg:#121211;--ok:#7fd49a;--fx:rgba(225,225,215,.06)}
+.shell{--bg:#f6efd6;--glow:rgba(255,176,90,.30);--bg2:#f2edd4;--bg3:#dfe6c9;--fg:#141711;--muted:#525a4a;--meta:#7c8371;--line:rgba(20,23,17,.11);--card:#ece5cb;--raise:#fbf7e7;--glass:rgba(251,247,231,.6);--acc:#d5e4f1;--accInk:#141711;--you:#3d6f9e;--youInk:#ffffff;--mate:#b0573a;--pillBg:#181c15;--pillFg:#f6efd6;--ok:#2f7a45;--fx:rgba(150,92,40,.11)}
+.shell.is-dark{--bg:#121211;--glow:rgba(143,183,220,.16);--bg2:#131312;--bg3:#191917;--fg:#ecece6;--muted:#b4b4ac;--meta:#8a8a82;--line:rgba(236,236,230,.11);--card:#1b1b19;--raise:#21211f;--glass:rgba(33,33,31,.55);--acc:#24384a;--accInk:#ecece6;--you:#8fb7dc;--youInk:#121211;--mate:#e89a7a;--pillBg:#ecece6;--pillFg:#121211;--ok:#7fd49a;--fx:rgba(180,210,235,.07)}
 .tap{transition:background-color .15s cubic-bezier(0.22,1,0.36,1),transform .15s cubic-bezier(0.22,1,0.36,1),border-color .15s cubic-bezier(0.22,1,0.36,1),color .15s cubic-bezier(0.22,1,0.36,1)}
 .tap:active{transform:scale(.98)}
 .ghost:hover{border-color:var(--meta) !important}
@@ -45,7 +45,7 @@ main>:nth-child(1){animation-delay:.15s}main>:nth-child(2){animation-delay:.27s}
 }
 </style>
 </helmet>
-<div class="shell {{ themeClass }}" style="height: 100vh; position: relative; overflow: hidden; background: linear-gradient(var(--bg) 0%, var(--bg) 38%, var(--bg2) 72%, var(--bg3) 100%); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif">
+<div class="shell {{ themeClass }}" style="height: 100vh; position: relative; overflow: hidden; background: radial-gradient(120% 34% at 50% 100%, var(--glow) 0%, rgba(0,0,0,0) 70%), var(--bg); color: var(--fg); font-family: 'Schibsted Grotesk', system-ui, sans-serif">
 <div class="page" ref="{{ setPage }}" onScroll="{{ onScroll }}" style="position: absolute; inset: 0; overflow-y: auto; z-index: 2">
 <header class="topbar" style="position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; padding: 20px 32px 20px 40px">
 <div style="display: flex; align-items: center; gap: 12px">
