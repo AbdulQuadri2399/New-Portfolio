@@ -108,6 +108,10 @@ a{color:inherit}
 .row:hover .nm{transform:translateX(2px)}
 .row:hover .chev{transform:translateY(2px)}
 .row.is-open{background:var(--card)}
+.sp>.item,.sp>a.row{transition:opacity .5s cubic-bezier(0.22,1,0.36,1),filter .5s cubic-bezier(0.22,1,0.36,1)}
+.sp.has-open>.item:not(:has(.is-open)),.sp.has-open>a.row{opacity:.4;filter:grayscale(1)}
+.sp.has-open>.item:not(:has(.is-open)):hover,.sp.has-open>a.row:hover{opacity:.75}
+@media (prefers-reduced-motion:reduce){.sp>.item,.sp>a.row{transition:none}}
 .row.is-open .chev{transform:rotate(180deg)}
 .phases{animation:rise .3s cubic-bezier(0.22,1,0.36,1) both}
 .ck{width:16px;height:16px;border-radius:5px;flex:none;box-sizing:border-box;display:grid;place-items:center}
@@ -288,7 +292,7 @@ a{color:inherit}
 
 
 <hr class="rule" style="margin: 0; border: 0; border-top: 1px solid var(--line)">
-<div class="sp" ref="{{ setSp }}" style="display: flex; flex-direction: column; gap: 12px">
+<div class="sp {{ spCls }}" ref="{{ setSp }}" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 4px">
 <h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-size: 19px; line-height: 20px; font-weight: 500">Side projects</h2>
 </div>
@@ -743,7 +747,7 @@ class Component extends DCLogic {
       o['p' + i] = s.pick === i;
       o['a' + i] = s.pick < 0 ? '' : [s.pick === i ? 'is-pick' : 'is-dim', i === Q.right ? 'is-right' : ''].join(' ').trim();
     }
-    for (let i = 0; i < 4; i++) { o['open' + i] = s.open === i; o['rowCls' + i] = s.open === i ? 'is-open' : ''; }
+    o.spCls = s.open >= 0 ? 'has-open' : ''; for (let i = 0; i < 4; i++) { o['open' + i] = s.open === i; o['rowCls' + i] = s.open === i ? 'is-open' : ''; }
     const cats = this.CATS[s.mode], tags = this.TAGS[s.mode];
     const count = (k) => k === 0 ? tags.length : tags.filter((t) => t.includes(cats[k])).length;
     o.rl = {}; o.rn = {}; o.rc = {}; o.rp = {}; o.tc = {}; o.tk = {};
